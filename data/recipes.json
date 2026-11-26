@@ -1,0 +1,19 @@
+{
+	"_comment": "BreedRecipeTable. A recipe is an unordered pair of cloud types: Drizzle + Sunny is the same mix as Sunny + Drizzle. Every pair that is not listed is not a recipe; 'refusals' holds what the nest says about it. There are no chances: a recipe always makes the same cloud.",
+	"recipes": [
+		{"parents": ["drizzle", "sunny"], "makes": "rainbow", "hint": "Rain + Sunshine"},
+		{"parents": ["drizzle", "flurry"], "makes": "slush", "hint": "Rain + Snow"}
+	],
+	"clashes": [
+		{"parents": ["sunny", "flurry"], "text": "Sunny's warmth melts Flurry's snow before an egg can form."}
+	],
+	"refusals": {
+		"same_cloud": "Pick two different clouds.",
+		"same_kind": "Two %s clouds only make a bigger %s. Mix two different kinds.",
+		"hybrid": "%s is already a mix. Only starter clouds can be mixed.",
+		"unique": "%s is one of a kind and will not mix.",
+		"clash": "These two do not mix.",
+		"nest_busy": "The nest holds one egg at a time.",
+		"kind_full": "The ranch has room for %d %s clouds, and they are all here."
+	}
+}

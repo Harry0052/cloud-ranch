@@ -1,0 +1,57 @@
+{
+	"title": "Cloud Ranch",
+	"sweeps": [
+		{"label": "Whole game by the reference player, straight through at three speeds of attention", "file": "docs/ranch_report.txt", "prefixes": ["STRAIGHT THROUGH"], "ok_pattern": "finished in"},
+		{"label": "Whole game in short visits with hours away in between (time away capped at four hours)", "file": "docs/ranch_report.txt", "prefixes": ["SHORT VISITS"], "ok_pattern": "finished on visit"},
+		{"label": "Worst start: no berries at all", "file": "docs/ranch_report.txt", "prefixes": ["NO BERRIES"], "ok_pattern": "first plot is grown after"},
+		{"label": "Balance report result", "file": "docs/ranch_report.txt", "prefixes": ["RESULT:"], "ok_pattern": "every style finished and every ranch stayed sound"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Breed order rules documented.",
+			"tests": ["test_ranch.gd::test_t01_the_order_of_the_parents_never_matters", "test_ranch.gd::test_t01_the_recipe_table_is_the_documented_one"],
+			"bot": ["the nest promises the same (T01)"]},
+		{"id": "T02", "text": "Invalid recipe returns parents.",
+			"tests": ["test_ranch.gd::test_t02_an_invalid_mix_returns_both_parents_untouched", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["no egg, and both parents are still there (T02)", "the nest says why"]},
+		{"id": "T03", "text": "Feeding never subtracts below zero.",
+			"tests": ["test_ranch.gd::test_t03_feeding_never_takes_berries_below_zero", "test_playthrough.gd::test_random_play_never_breaks_the_ranch"],
+			"bot": ["with no berries left a meal is refused and the count stays at zero (T03)"]},
+		{"id": "T04", "text": "Hatch completes across app restart.",
+			"tests": ["test_ranch.gd::test_t04_the_egg_hatches_across_an_app_restart", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["the egg is in the save file", "the egg finished while the ranch was closed", "a double tap on the egg hatches exactly one Rainbow"]},
+		{"id": "T05", "text": "Offline resource cap works.",
+			"tests": ["test_ranch.gd::test_t05_time_away_counts_for_at_most_four_hours", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["ten hours away made four hours' worth: 24 puffs, not 60", "this one says that time away counts for up to four hours"]},
+		{"id": "T06", "text": "Duplicate entry counted once in codex.",
+			"tests": ["test_ranch.gd::test_t06_a_codex_entry_is_counted_once"],
+			"bot": ["collecting rain again adds no second codex entry (T06)", "taking it away and placing it again adds no second entry (T06)"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["a new player is offered PLAY"]},
+		{"case": "First tutorial", "bot": ["a first visit starts in TUTORIAL state", "touch 3: Collect - the tutorial is over", "tutorial completion is saved"]},
+		{"case": "Interruption / phone call", "how": "Simulated: the OS 'application paused' notification is sent during play. A real call needs a device.", "bot": ["backgrounding the app pauses the ranch"]},
+		{"case": "App background then resume", "bot": ["backgrounding the app pauses the ranch", "save is flushed on background", "a welcome-back note says what the ranch made meanwhile"], "tests": ["test_kit.gd::test_flush_saves_every_change_even_without_commit", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Rapid double tapping", "how": "A double tap on a collect bubble collects once and a double tap on a ready egg hatches one cloud; a second claim or a second bridge is refused; random presses are part of the stress test and the soak.", "tests": ["test_playthrough.gd::test_random_play_never_breaks_the_ranch", "test_ranch.gd::test_a_recipe_lays_an_egg_and_keeps_the_parents"], "bot": ["a double tap on the bubble collects the rain once", "a double tap on the egg hatches exactly one Rainbow"], "soak": true},
+		{"case": "Swipe off-screen", "how": "A cloud dragged off the edge of the screen stays where it was; the soak drags touches past the bottom edge of the screen.", "bot": ["dragged off the edge of the screen it is still on the ranch, where it was"], "soak": true},
+		{"case": "Orientation / aspect mismatch", "how": "Portrait is locked in the project settings; layouts are checked from 9:16 phones to a 3:4 tablet. Rotating a real device is in the manual plan.", "sizes": 4},
+		{"case": "30 fps vs 60 fps", "how": "The rules are told the time; they are stepped at 1/60 s, 1/30 s, 1/4 s, 1 s and 90 s and must agree.", "tests": ["test_playthrough.gd::test_time_counts_the_same_at_any_frame_rate"]},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion"], "bot": ["reduce-motion toggle switches on", "dragging the SFX slider lowers the volume"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission; every check here ran offline.", "tests": ["test_kit.gd::test_game_needs_no_network"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_playthrough.gd::test_broken_save_data_is_repaired", "test_playthrough.gd::test_repair_leaves_a_sound_ranch_alone"]},
+		{"case": "Full replay / reset", "how": "Reset progress (Settings) starts a new ranch with its three starters and keeps the settings.", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Completion twice in one frame", "how": "Hatching, claiming a milestone, building the bridge and restoring an island are each called twice in a row: the second call finds nothing left to give.", "tests": ["test_ranch.gd::test_a_recipe_lays_an_egg_and_keeps_the_parents", "test_ranch.gd::test_milestones_are_claimed_once_and_give_what_they_say", "test_ranch.gd::test_the_bridge_quest_opens_sunset_isle_once", "test_ranch.gd::test_restoring_an_island_pays_its_bonus_exactly_once", "test_ranch.gd::test_restoring_frost_peak_wakes_aurora_once", "test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["and it cannot be claimed again"]},
+		{"case": "Launch on small screen", "bot_label": "360x640"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]},
+		{"case": "Device clock set back", "how": "Extra to the blueprint's list: a clock moved backwards must lose nothing and gain nothing.", "tests": ["test_ranch.gd::test_a_clock_set_back_loses_nothing_and_gains_nothing"]},
+		{"case": "No way to get stuck", "how": "Extra to the blueprint's list: the game can be finished whatever order things are done in - with no berries, with every pad taken, after random input, after a damaged save.", "tests": ["test_ranch.gd::test_a_hatchling_with_no_free_pad_roams_and_nothing_gets_stuck", "test_playthrough.gd::test_the_ranch_is_never_stuck_without_berries", "test_playthrough.gd::test_the_reference_rancher_finishes_the_whole_game", "test_playthrough.gd::test_random_play_never_breaks_the_ranch"], "bot": ["every island restored, every reward claimed, the codex full"]},
+		{"case": "Save closed at any moment", "how": "Extra to the blueprint's list: the save is written out, read back and repaired fourteen times during a game and must be the same ranch each time.", "tests": ["test_playthrough.gd::test_a_save_closed_at_any_moment_reopens_the_same_ranch", "test_playthrough.gd::test_the_same_play_gives_the_same_ranch"]}
+	],
+	"not_tested": [
+		"Play on a physical phone or tablet: how dragging a cloud feels under a real thumb, whether the small things on the island are easy to tap, real frame rate, heat and battery, real notches. The play-throughs use scripted touches on a software renderer.",
+		"Sound by ear. Levels, lengths and the loop seam were checked numerically only.",
+		"Real waiting. Time away was acted out by moving the game's clock; nobody left the app closed overnight on a device.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"Device rotation, incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}

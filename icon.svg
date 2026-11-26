@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Cloud Ranch icon: a smiling cloud with a rainbow raining on a small floating island. Original artwork. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8FD0F5"/>
+      <stop offset="0.55" stop-color="#B8E7FE"/>
+      <stop offset="1" stop-color="#FFF8EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  <g fill="#FFFFFF" opacity="0.55">
+    <ellipse cx="150" cy="190" rx="110" ry="34"/><circle cx="120" cy="170" r="40"/><circle cx="180" cy="160" r="50"/>
+    <ellipse cx="880" cy="250" rx="100" ry="30"/><circle cx="850" cy="232" r="36"/><circle cx="905" cy="224" r="44"/>
+  </g>
+  <g>
+    <path d="M 212 880 Q 512 1180 812 880 Z" fill="#B8A4D6"/>
+    <ellipse cx="512" cy="892" rx="304" ry="62" fill="#6BBF99"/>
+    <ellipse cx="512" cy="876" rx="300" ry="58" fill="#8ED6B4"/>
+    <g fill="#FFF8EE"><circle cx="350" cy="872" r="10"/><circle cx="430" cy="900" r="10"/><circle cx="610" cy="892" r="10"/><circle cx="690" cy="866" r="10"/></g>
+    <g fill="#FFB3C7"><circle cx="390" cy="858" r="9"/><circle cx="560" cy="864" r="9"/><circle cx="650" cy="906" r="9"/></g>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke-width="34">
+      <path d="M 250 520 A 262 262 0 0 1 774 520" stroke="#FFB3C7"/>
+      <path d="M 288 520 A 224 224 0 0 1 736 520" stroke="#FFC247"/>
+      <path d="M 326 520 A 186 186 0 0 1 698 520" stroke="#7ECFAB"/>
+    </g>
+    <g fill="#9B7BD0">
+      <rect x="236" y="448" width="552" height="204" rx="102"/>
+      <circle cx="372" cy="452" r="126"/>
+      <circle cx="524" cy="392" r="160"/>
+      <circle cx="672" cy="446" r="120"/>
+    </g>
+    <g fill="#FFFFFF">
+      <rect x="256" y="468" width="512" height="164" rx="82"/>
+      <circle cx="372" cy="452" r="106"/>
+      <circle cx="524" cy="392" r="140"/>
+      <circle cx="672" cy="446" r="100"/>
+    </g>
+    <circle cx="462" cy="318" r="34" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="352" cy="556" r="34" fill="#FFB3C7" opacity="0.75"/>
+    <circle cx="672" cy="556" r="34" fill="#FFB3C7" opacity="0.75"/>
+    <circle cx="438" cy="506" r="26" fill="#3B3260"/>
+    <circle cx="586" cy="506" r="26" fill="#3B3260"/>
+    <circle cx="430" cy="497" r="9" fill="#FFFFFF"/>
+    <circle cx="578" cy="497" r="9" fill="#FFFFFF"/>
+    <path d="M 474 560 Q 512 598 550 560" fill="none" stroke="#3B3260" stroke-width="16"/>
+  </g>
+  <g fill="#5AA8E8">
+    <path d="M 392 700 q 26 44 0 62 q -26 -18 0 -62 z"/>
+    <path d="M 512 724 q 26 44 0 62 q -26 -18 0 -62 z"/>
+    <path d="M 632 700 q 26 44 0 62 q -26 -18 0 -62 z"/>
+  </g>
+</svg>

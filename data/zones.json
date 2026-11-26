@@ -1,0 +1,52 @@
+{
+	"_comment": "RanchGrid and IslandUnlocks. Three island zones. A 'wild' plot is grown from the first day and costs nothing (the home island's berry bush: with it the ranch can never run out of berries for good); 'per_minute' and 'cap' override the berry numbers in tuning.json for one plot. Pads float in the sky above an island (x across the island, y down the sky band, both 0..1); plots, the nest and the decoration spot sit on the island (x across, y from the back edge to the front edge). A pad takes clouds that make its element; the 'star' perch only takes Aurora. A cloud does not need a pad to exist: off a pad it roams (and makes nothing) until it is put on one. 'unlock' is how the zone opens: start, quest:<id> or milestone:<id>.",
+	"zones": [
+		{
+			"id": "meadow", "name": "Dew Meadow", "unlock": "start", "locked_text": "",
+			"blurb": "Where every ranch begins.",
+			"pads": [
+				{"id": "meadow:a", "element": "rain", "x": 0.16, "y": 0.70},
+				{"id": "meadow:b", "element": "sun", "x": 0.39, "y": 0.30},
+				{"id": "meadow:c", "element": "snow", "x": 0.62, "y": 0.70},
+				{"id": "meadow:d", "element": "rain", "x": 0.85, "y": 0.30}
+			],
+			"plots": [
+				{"id": "meadow:bush", "name": "Wild Berry Bush", "art": "bush", "wild": true, "cost": {}, "per_minute": 1, "cap": 3, "x": 0.13, "y": 0.34},
+				{"id": "meadow:clover", "name": "Clover Patch", "art": "clover", "cost": {"rain": 8}, "x": 0.20, "y": 0.74},
+				{"id": "meadow:sunflower", "name": "Sunflower Bed", "art": "sunflower", "cost": {"rain": 20, "sun": 20}, "x": 0.50, "y": 0.84},
+				{"id": "meadow:snowbell", "name": "Snowbell Bush", "art": "snowbell", "cost": {"rain": 20, "snow": 20}, "x": 0.80, "y": 0.74}
+			],
+			"nest": {"x": 0.42, "y": 0.30},
+			"deco": {"x": 0.74, "y": 0.32}
+		},
+		{
+			"id": "sunset", "name": "Sunset Isle", "unlock": "quest:bridge", "locked_text": "Build the Rainbow Bridge to reach this island.",
+			"blurb": "Warm all day long. Fruit loves it here.",
+			"pads": [
+				{"id": "sunset:a", "element": "sun", "x": 0.20, "y": 0.62},
+				{"id": "sunset:b", "element": "rain", "x": 0.50, "y": 0.28},
+				{"id": "sunset:c", "element": "sun", "x": 0.80, "y": 0.62}
+			],
+			"plots": [
+				{"id": "sunset:peach", "name": "Peach Tree", "art": "peach", "cost": {"rain": 80, "sun": 140}, "x": 0.27, "y": 0.72},
+				{"id": "sunset:poppy", "name": "Poppy Field", "art": "poppy", "cost": {"sun": 160, "snow": 70}, "x": 0.73, "y": 0.72}
+			],
+			"deco": {"x": 0.50, "y": 0.34}
+		},
+		{
+			"id": "peak", "name": "Frost Peak", "unlock": "milestone:m10", "locked_text": "Discover 10 codex entries to reach this island.",
+			"blurb": "Cold, quiet, and home to someone special.",
+			"wakes": "aurora",
+			"pads": [
+				{"id": "peak:a", "element": "snow", "x": 0.18, "y": 0.66},
+				{"id": "peak:star", "element": "star", "x": 0.50, "y": 0.24},
+				{"id": "peak:c", "element": "snow", "x": 0.82, "y": 0.66}
+			],
+			"plots": [
+				{"id": "peak:pine", "name": "Frosted Pine", "art": "pine", "cost": {"rain": 110, "snow": 190}, "x": 0.27, "y": 0.72},
+				{"id": "peak:lily", "name": "Ice Lily Pond", "art": "lily", "cost": {"sun": 150, "snow": 220}, "x": 0.73, "y": 0.72}
+			],
+			"deco": {"x": 0.50, "y": 0.34}
+		}
+	]
+}

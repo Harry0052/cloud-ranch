@@ -1,0 +1,34 @@
+{
+	"_comment": "The weather codex (12 entries, in display order), the three decorations, the collection milestones and the one island-unlock quest. A codex entry is 'cloud:<id>', 'weather:<id>' or 'deco:<id>'; it is discovered the first time that cloud is owned, that weather is collected or that decoration is placed, and counted once however often it happens again.",
+	"codex": [
+		{"id": "cloud:drizzle", "hint": "One of your first three clouds."},
+		{"id": "cloud:sunny", "hint": "One of your first three clouds."},
+		{"id": "cloud:flurry", "hint": "One of your first three clouds."},
+		{"id": "weather:rain", "hint": "Collect rain from a cloud."},
+		{"id": "weather:sun", "hint": "Collect sunshine from a cloud."},
+		{"id": "weather:snow", "hint": "Collect snow from a cloud."},
+		{"id": "cloud:rainbow", "hint": "Mix a rain cloud with a sun cloud."},
+		{"id": "cloud:slush", "hint": "Mix a rain cloud with a snow cloud."},
+		{"id": "deco:pinwheel", "hint": "Place the Pinwheel on an island."},
+		{"id": "deco:lantern", "hint": "Place the Glow Lantern on an island."},
+		{"id": "deco:well", "hint": "Place the Wishing Well on an island."},
+		{"id": "cloud:aurora", "hint": "Restore Frost Peak."}
+	],
+	"decos": [
+		{"id": "pinwheel", "name": "Pinwheel", "blurb": "Spins whenever a cloud drifts past."},
+		{"id": "lantern", "name": "Glow Lantern", "blurb": "A soft light for the island at dusk."},
+		{"id": "well", "name": "Wishing Well", "blurb": "Clouds like to peek at their reflection."}
+	],
+	"milestones": [
+		{"id": "m6", "entries": 6, "reward": {"deco": "pinwheel"}, "text": "Pinwheel decoration"},
+		{"id": "m8", "entries": 8, "reward": {"deco": "lantern"}, "text": "Glow Lantern decoration"},
+		{"id": "m10", "entries": 10, "reward": {"zone": "peak"}, "text": "The way to Frost Peak"},
+		{"id": "m11", "entries": 11, "reward": {"deco": "well"}, "text": "Wishing Well decoration"},
+		{"id": "m12", "entries": 12, "reward": {"berry": 25, "title": "Sky Keeper"}, "text": "Sky Keeper title and 25 berries"}
+	],
+	"quest": {
+		"id": "bridge", "name": "Rainbow Bridge", "unlocks": "sunset",
+		"blurb": "Grow a bridge of rain and light to Sunset Isle.",
+		"restore": "meadow", "cloud": "rainbow", "pay": {"rain": 80, "sun": 80}
+	}
+}

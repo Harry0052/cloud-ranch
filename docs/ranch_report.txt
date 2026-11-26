@@ -1,0 +1,14 @@
+Cloud Ranch balance report. The reference rancher (scripts/game/ranch_pilot.gd) plays a new ranch to the
+end using only the actions a player has. 'Play time' is time with the app open; times are game time.
+
+STRAIGHT THROUGH, flawless (acts every second): finished in 9:06. First plot 0:19, first hatch 0:21, bridge 2:31, Frost Peak 2:21, Aurora 9:06. 94 meals, 1204 puffs collected, 119 berries picked, 5 eggs hatched.
+STRAIGHT THROUGH, attentive (acts every 5 s): finished in 9:10. First plot 0:25, first hatch 0:25, bridge 2:35, Frost Peak 2:25, Aurora 9:10. 94 meals, 1204 puffs collected, 119 berries picked, 5 eggs hatched.
+STRAIGHT THROUGH, relaxed (acts every 20 s): finished in 11:00. First plot 0:40, first hatch 0:40, bridge 3:20, Frost Peak 2:40, Aurora 11:00. 92 meals, 1176 puffs collected, 138 berries picked, 6 eggs hatched.
+SHORT VISITS, one minute every three hours: finished on visit 6, after 5:01 of play spread over 0.6 days.
+SHORT VISITS, two minutes every eight hours: finished on visit 4, after 6:41 of play spread over 1.0 days.
+SHORT VISITS, thirty seconds every half hour: finished on visit 12, after 5:46 of play spread over 0.2 days.
+NO BERRIES: starting with none (every berry wasted), the first plot is grown after 1:18 thanks to the wild berry bush.
+WEATHER NEEDED IN ALL: 318 rain, 550 sunshine, 500 snow (plots and the bridge). One meal gives 13 puffs; a hungry cloud makes 6 an hour.
+
+RESULT: every style finished and every ranch stayed sound
+report took 0 s

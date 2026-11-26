@@ -1,0 +1,16 @@
+{
+	"_comment": "CreatureCatalog. Six cloud types: three starters, two hybrids that hatch from the two recipes in recipes.json, and Aurora, who wakes when Frost Peak is restored. 'elements' are the weathers a cloud makes and the pads it can sit on; 'star' lets a cloud use the star perch; 'max' is how many of a hybrid kind the ranch holds (each kind has its own limit, so one kind can never crowd out another).",
+	"elements": [
+		{"id": "rain", "name": "Rain", "blurb": "Soft rain. Every plant on the islands drinks it."},
+		{"id": "sun", "name": "Sunshine", "blurb": "Warm light. Flowers and fruit trees need plenty."},
+		{"id": "snow", "name": "Snow", "blurb": "Gentle flakes. The frosty plants will not grow without it."}
+	],
+	"clouds": [
+		{"id": "drizzle", "name": "Drizzle", "elements": ["rain"], "starter": true, "hatch_seconds": 0, "kind": "Rain cloud", "blurb": "A gentle rain cloud who hums while it sprinkles."},
+		{"id": "sunny", "name": "Sunny", "elements": ["sun"], "starter": true, "hatch_seconds": 0, "kind": "Sun cloud", "blurb": "A warm little cloud that glows when it is happy."},
+		{"id": "flurry", "name": "Flurry", "elements": ["snow"], "starter": true, "hatch_seconds": 0, "kind": "Snow cloud", "blurb": "A shy snow cloud. Its sneezes are tiny blizzards."},
+		{"id": "rainbow", "name": "Rainbow", "elements": ["rain", "sun"], "max": 3, "hatch_seconds": 90, "kind": "Rain and sun hybrid", "blurb": "Rain and sunshine at once, with a rainbow wherever it floats."},
+		{"id": "slush", "name": "Slushy", "elements": ["rain", "snow"], "max": 3, "hatch_seconds": 120, "kind": "Rain and snow hybrid", "blurb": "Half rain, half snow, and very proud of its sleet."},
+		{"id": "aurora", "name": "Aurora", "elements": ["rain", "sun", "snow"], "star": true, "unique": true, "hatch_seconds": 0, "kind": "Legendary sky cloud", "blurb": "Sleeps above Frost Peak until the island blooms. Makes every weather."}
+	]
+}

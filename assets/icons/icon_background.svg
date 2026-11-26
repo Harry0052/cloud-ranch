@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Cloud Ranch adaptive-icon background: the sky. Original artwork. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8FD0F5"/>
+      <stop offset="0.55" stop-color="#B8E7FE"/>
+      <stop offset="1" stop-color="#FFF8EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  <g fill="#FFFFFF" opacity="0.55">
+    <ellipse cx="150" cy="190" rx="110" ry="34"/><circle cx="120" cy="170" r="40"/><circle cx="180" cy="160" r="50"/>
+    <ellipse cx="880" cy="250" rx="100" ry="30"/><circle cx="850" cy="232" r="36"/><circle cx="905" cy="224" r="44"/>
+  </g>
+</svg>

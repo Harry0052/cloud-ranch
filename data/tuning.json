@@ -1,0 +1,10 @@
+{
+	"_comment": "Every balance number of Cloud Ranch lives here. Times are seconds unless the name says otherwise. 'puffs' are the units a cloud makes: one puff gives one of each weather the cloud makes.",
+	"start": {"berry": 5, "rain": 0, "sun": 0, "snow": 0},
+	"feed": {"cost": 1, "seconds": 30, "max_seconds": 120, "burst": 1},
+	"puffs": {"fed_per_second": 0.4, "idle_per_hour": 6, "cap": 30},
+	"berries": {"per_minute": 3, "cap": 5, "first": 1},
+	"away": {"cap_hours": 4, "notice_seconds": 60},
+	"hatch": {"first_seconds": 20},
+	"restore_bonus_berries": 5
+}
