@@ -82,7 +82,7 @@ func run() -> void:
 			var s := sim as Object
 			tick = int(s.get("tick"))
 			runs[s.get_instance_id()] = true
-			if bool(s.get("dead")):
+			if s.get("dead") is bool and bool(s.get("dead")):  # rules without a "dead" flag (builders) have no deaths
 				deaths += 1
 			var at: Variant = s.get("pos")
 			if at is Vector2 and not (is_finite((at as Vector2).x) and is_finite((at as Vector2).y)):
@@ -114,7 +114,9 @@ func run() -> void:
 	step("screens visited: %s | states: %s" % [", ".join(screens.keys()), ", ".join(states.keys())])
 	step("runs started: %d | observed dead frames: %d | navigations: %d | longest stall: %.1f s" % [runs.size(), deaths, App.nav_count, worst_stall / 60.0])
 	expect(elapsed_min >= minutes - 0.1 or not failures.is_empty(), "soak reached its full duration")
-	expect(screens.size() >= 3, "soak visited at least three different screens")
+	# every screen the game has, up to three (some games have only home and one play screen)
+	var screen_count := (App.cfg("screens", {}) as Dictionary).size()
+	expect(screens.size() >= mini(3, screen_count), "soak visited at least %d different screens" % mini(3, screen_count))
 	expect(states.has("PLAYING"), "soak got past the tutorial into real play")
 	expect(runs.size() >= 3 or runs.is_empty(), "soak played several runs")
 	# leave any open dialog / pause so shutdown is clean
